@@ -301,7 +301,7 @@ NoteSymbol {
         ^ChordSymbol.noteProgression(this);
     }
 
-    chordProgDegrees { |scale notesPerOctave=12|
+    chordProgDegrees { |scale stepsPerOctave=12|
         ^ChordSymbol.degreeProgression(this, scale, notesPerOctave);
     }
 
@@ -309,7 +309,7 @@ NoteSymbol {
         ^this.collect { |name| name.asNote };
     }
 
-    noteProgDegree { |scale notesPerOctave=12|
+    noteProgDegree { |scale stepsPerOctave=12|
         ^this.collect { |name| name.asDegree(scale, notesPerOctave) }
     }
 

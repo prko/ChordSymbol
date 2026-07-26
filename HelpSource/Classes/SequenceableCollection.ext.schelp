@@ -4,7 +4,7 @@ subsection:: Extensions by ChordSymbol and NoteSymbol
 
 method:: progression
 
-returns:: trys to convert link::Classes/Symbols:: using link::Classes/NoteSymbol::, then a link::Classes/ChordSymbol:: and returns those if possible. If values can not be converted they stay as they are.
+returns:: trys to convert link::Classes/Symbol:: using link::Classes/NoteSymbol::, then a link::Classes/ChordSymbol:: and returns those if possible. If values can not be converted they stay as they are.
 
 method:: chordProg
 
