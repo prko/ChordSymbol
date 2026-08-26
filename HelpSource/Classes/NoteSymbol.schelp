@@ -1,18 +1,18 @@
 TITLE:: NoteSymbol
 summary:: Helper class for expressing notes by name.
-categories:: Math, Tuning 
-related:: Classes/ChordSymbol, Classes/Scale, Classes/SpecialEvent
+categories:: Math, Tuning
+related:: Classes/ChordSymbol, Classes/Scale
 
 DESCRIPTION::
-Helper class for expressing notes by name. Particualrily useful for inputing 
+Helper class for expressing notes by name. Particualrily useful for inputing
 music conveyed with traditional staff notation or expressed by muscians not
 used to calling notes by a number.
 
-It transalates notes to their numerical representation in iterms of either 
+It transalates notes to their numerical representation in iterms of either
 notes, midinotes or degrees as desribed by the pattern library.
 
-Typically this class won't be used directly since convienance methods have 
-been implimented for both link::Classes/Symbol:: and 
+Typically this class won't be used directly since convienance methods have
+been implimented for both link::Classes/Symbol:: and
 link::Classes/SequenceableCollection::.
 
 Quickly write a note progression as:
@@ -22,8 +22,8 @@ code::
 Sharps and flats are denoted by following the note name with either s or b
 respectively.
 
-NoteSymbol supports notes specified with durations, simply pop the 
-duration after an underscore - when only one number is specified NoteSymbol 
+NoteSymbol supports notes specified with durations, simply pop the
+duration after an underscore - when only one number is specified NoteSymbol
 assumes you're talking about whole notes:
 code::
 [\C_1, \c_2, \d_3].noteProg; // -> [ [ 0, 1 ], [ 0, 2 ], [ 2, 3 ] ]
@@ -42,7 +42,7 @@ CLASSMETHODS::
 
 METHOD:: asNote
 
-ARGUMENT:: name
+ARGUMENT:: input
 The symbolic representation of a note.
 
 returns:: The note as a number:
@@ -99,12 +99,12 @@ NoteSymbol.asDuration(32); // -> 1.5
 ::
 
 METHOD:: notes
-You can add and remove notes form NoteSymbol's vocabulary with .put. 
-All note names must be 1 or 2 characters long and lowercase. Sharps 
+You can add and remove notes form NoteSymbol's vocabulary with .put.
+All note names must be 1 or 2 characters long and lowercase. Sharps
 and flats are not automatically defined for you.
 
-returns:: 
-a dictionary containing note names mapped to note values. 
+returns::
+a dictionary containing note names mapped to note values.
 code::
 NoteSymbol.notes.put(\zz, 3.21);
 \zz.asNote; -> 3.21
@@ -114,7 +114,7 @@ NoteSymbol.notes.put(\zz, 3.21);
 INSTANCEMETHODS::
 
 EXAMPLES::
-code:: 
+code::
 // use notes with durations in a Pbind
 a = Pbind([\note, \dur], Pseq([\C_32, \D_32, \Ds_1].noteProg, inf)).play;
 a.stop;
@@ -122,7 +122,7 @@ a.stop;
 // octave, ctranspose etc still function as normal
 (
 a = Pbind(
-    [\note, \dur], Pseq([\C_32, \D_32, \Ds_1].noteProg, inf), 
+    [\note, \dur], Pseq([\C_32, \D_32, \Ds_1].noteProg, inf),
     \octave,       Pseq([4, 5, 6, 7], inf),
     \legato,       Pseq([8, 1, 1, 1], inf),
     \ctranspose,   Pseq([Pn(0, 7), 3], inf)

@@ -14,7 +14,7 @@ method:: chordProgDegrees
 argument:: scale
 The scale to perform the conversion with.
 
-argument:: stepsPerOctave
+argument:: notesPerOctave
 The number of steps per octave for that scale.
 
 returns:: processes the symbols in this collection as a link::Classes/ChordSymbol::s and returns the degrees that would be in the chord specified in the scale specified. If no conversion can be made the value that can not be converted is embeded.
@@ -27,7 +27,7 @@ method:: noteProgDegree
 argument:: scale
 The scale to perform the conversion with.
 
-argument:: stepsPerOctave
+argument:: notesPerOctave
 The number of steps per octave for that scale.
 
 returns:: processes the symbols in this collection as a link::Classes/NoteSymbol::s and replaces them with the degree the note would be of the scale specified. If no conversion can be made the value that can not be converted is embeded.

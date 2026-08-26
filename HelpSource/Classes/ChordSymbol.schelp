@@ -7,7 +7,7 @@ DESCRIPTION::
 ChordSymbol can take a chord name and tell you which notes or scale degrees are in it.
 
 You're unlikely to need to use this class directly since convienance methods
-have been implimented for link::Classes/Symbol:: and link::Classes/SequenceableCollection::.  
+have been implimented for link::Classes/Symbol:: and link::Classes/SequenceableCollection::.
 
 Quickly write progressions with .chordProg:
 code::
@@ -23,7 +23,7 @@ Supports multiple naming conventions for common chords:
 code::
 \C.asNotes              // C major -> [0, 4, 7]
 \Cmajor.asNotes         // C major -> [0, 4, 7]
-\CM.asNotes             // C major -> [0, 4, 7] 
+\CM.asNotes             // C major -> [0, 4, 7]
 
 \Cm.asNotes             // C minor -> [0, 3, 7]
 \Em7sharp5flat9.asNotes // [ 4, 7, 12, 14, 17 ]
@@ -50,12 +50,12 @@ code::
 
 It can also tell you which degrees would be in a chord shape in a given mode/scale
 Be careful of sharpening/flattening when using to produce scale degrees.
-This is fantastic for notating chord progressions but may not behave as expected when 
+This is fantastic for notating chord progressions but may not behave as expected when
 combined with transpositions etc. A root note of C is always assumed
 code::
 \Cmajor.asDegrees                  // major scale assumed if none specified -> [0, 2, 4]
 \Cminor.asDegrees                  // [0, 1.1, 4]
-\Cmajor.asDegrees(Scale.minor)     // major chord in minor mode -> [0, 2.1, 4] 
+\Cmajor.asDegrees(Scale.minor)     // major chord in minor mode -> [0, 2.1, 4]
 \m7sharp5.asDegrees(Scale.dorian)  // [ 0, 2, 4.1, 6 ]
 ::
 
@@ -84,7 +84,7 @@ ChordSymbol.shapes.put(\myCrazyChord, [0,1,2,3]);
 METHOD:: asNotes
 Outputs the notes in a given chord
 
-ARGUMENT:: name
+ARGUMENT:: input
 The name of the chord.
 
 returns:: The notes in the named chord
@@ -106,8 +106,8 @@ code::
 // will output the scale degrees required to play a twelve bar blues in terms
 // of degrees of a minor scale
 ~twelveBar = ChordSymbol.noteProgression([
-    \Cdom7, \Fdom7, \Cdom7, \Cdom7, 
-    \Fdom7, \Fdom7, \Cdom7, \Cdom7, 
+    \Cdom7, \Fdom7, \Cdom7, \Cdom7,
+    \Fdom7, \Fdom7, \Cdom7, \Cdom7,
     \Gdom7, \Fdom7, \Cdom7, \Cdom7
 ]);
 )
@@ -116,16 +116,18 @@ code::
 METHOD:: asDegrees
 Outputs named chord in terms of scale degrees in scale.
 
-ARGUMENT:: name
+ARGUMENT:: input
 The chord name as a symbol.
 
 ARGUMENT:: scale
 The scale to convert it in.
 
+ARGUMENT:: stepsPerOctave
+
 returns:: named chord in terms of scale degrees in scale.
 
 METHOD:: degreeProgression
-Takes an array of symbols and other bits and pieces and converst the chord 
+Takes an array of symbols and other bits and pieces and converst the chord
 symbols to arrays containing the degrees in in that chord in the given scale.
 
 ARGUMENT:: array
@@ -141,8 +143,8 @@ code::
 // will output the scale degrees required to play a twelve bar blues in terms
 // of degrees of a minor scale
 ~twelveBar = ChordSymbol.degreeProgression([
-    \Cdom7, \Fdom7, \Cdom7, \Cdom7, 
-    \Fdom7, \Fdom7, \Cdom7, \Cdom7, 
+    \Cdom7, \Fdom7, \Cdom7, \Cdom7,
+    \Fdom7, \Fdom7, \Cdom7, \Cdom7,
     \Gdom7, \Fdom7, \Cdom7, \Cdom7
 ], Scale.minor)
 )

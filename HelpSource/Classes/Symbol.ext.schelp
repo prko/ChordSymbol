@@ -10,7 +10,7 @@ method:: asDegrees
 argument:: scale
 The scale to perform the conversion with.
 
-argument:: stepsPerOctave
+argument:: notesPerOctave
 The number of steps per octave for that scale.
 
 returns:: processes the symbol as a link::Classes/ChordSymbol:: and returns the degrees that would be in the chord specified in the scale specified. If no conversion can be made the symbol itself is returned.
@@ -23,7 +23,7 @@ method:: asDegree
 argument:: scale
 The scale to perform the conversion with.
 
-argument:: stepsPerOctave
+argument:: notesPerOctave
 The number of steps per octave for that scale.
 
 returns:: processes the symbol as a link::Classes/NoteSymbol:: and returns the degree that would be in the scale specified. If no conversion can be made the symbol itself is returned.
