@@ -69,23 +69,23 @@ ChordSymbol {
     }
 
     // converts chords in array to notes in an array
-    *noteProgression { |array| 
+    *noteProgression { |array|
         ^array.collect { |c| this.asNotes(c) };
     }
 
     // converts chord names in array to degrees of scale in an array
-    *degreeProgression { |array scale| 
+    *degreeProgression { |array scale|
         ^array.collect { |c| this.asDegrees(c, scale) };
     }
 
     // outputs notes in a named chord to degrees of scale in an array
     *asDegrees { |input scale stepsPerOctave=12|
         // reguritate anything we definately can't process
-        if(input.isRest or: (input.isKindOf(String) or: input.isKindOf(Symbol)).not) { 
-            ^input 
+        if(input.isRest or: (input.isKindOf(String) or: input.isKindOf(Symbol)).not) {
+            ^input
         };
 
-        ^ChordSymbol.asNotes(input).asArray.collect { |n| 
+        ^ChordSymbol.asNotes(input).asArray.collect { |n|
             // TODO when next version of SC comes out use keyToDegree
             n.keyToDegree2(scale, stepsPerOctave);
         }
@@ -94,10 +94,10 @@ ChordSymbol {
     // outputs notes in a named chord as notes
     *asNotes { |input|
         var over, chord, shape, root = 0, noteNameLength = 0, dur, name;
-       
+
         // reguritate anything we definately can't process
-        if(input.isRest or: (input.isKindOf(String) or: input.isKindOf(Symbol)).not) { 
-            ^input 
+        if(input.isRest or: (input.isKindOf(String) or: input.isKindOf(Symbol)).not) {
+            ^input
         };
 
         // convert input to string
@@ -111,12 +111,12 @@ ChordSymbol {
             if(over.notNil and: { over[0].isDecDigit }) {
                 dur = NoteSymbol.asDuration(over);
                 over = nil;
-            } 
+            }
         };
 
         over = NoteSymbol.asNote(over);
 
-        // parse chord name out of string shortening it a character at a 
+        // parse chord name out of string shortening it a character at a
         // time ifrom the front if no match found
         shape = shapes[name.asSymbol];
         while({ shape.isNil and: { noteNameLength < 3 } }, {
@@ -142,8 +142,8 @@ ChordSymbol {
             // shift notes up an octave temporarily if root is > over
             if(over < root) { octaveShift = 12 };
 
-            // iterate over the notes 
-            shape = shape.collect { |note| 
+            // iterate over the notes
+            shape = shape.collect { |note|
                 // and if the notes are below our new lowest note
                 // move it up an octave
                 if(note < (over - root + octaveShift)) {
@@ -157,7 +157,7 @@ ChordSymbol {
             shape = shape - octaveShift;
         };
 
-        chord = (root + shape).sort; 
+        chord = (root + shape).sort;
 
         // if we parsed out a string return the input
         if(chord.isString) { ^input };
@@ -181,7 +181,7 @@ NoteSymbol {
         notes = (c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11);
 
         // bung in all the sharps and flats
-        notes.keysValuesDo { |name val| 
+        notes.keysValuesDo { |name val|
             notes[(name ++ \s).asSymbol] = val + 1;
             notes[(name ++ \b).asSymbol] = val - 1;
         };
@@ -194,10 +194,10 @@ NoteSymbol {
         var octave = 0, note, dur, name;
 
         // reguritate anything we definately can't process
-        if(input.isRest or: (input.isKindOf(String) or: input.isKindOf(Symbol)).not) { 
-            ^input 
+        if(input.isRest or: (input.isKindOf(String) or: input.isKindOf(Symbol)).not) {
+            ^input
         };
-       
+
         // make input a lowercase string
         name = input.asString.toLower;
 
@@ -210,17 +210,17 @@ NoteSymbol {
         };
 
         // convert duration if specified
-        dur = dur !? { NoteSymbol.asDuration(dur) }; 
+        dur = dur !? { NoteSymbol.asDuration(dur) };
 
         // if octave specified chop it off and shift note
         if(name.notNil and: { name.last.isDecDigit }) {
-            octave = name.last.digit * 12 + 12; 
+            octave = name.last.digit * 12 + 12;
             name = name.drop(-1);
         };
 
         // add the octave to the note number
         notes[name.asSymbol] !? { note = notes[name.asSymbol] + octave };
-       
+
         // if duration was specified return that with note as tuple
         dur !? { note !? { ^[note, dur.asInteger] } };
 
@@ -230,8 +230,8 @@ NoteSymbol {
         // otherwise just throw out what came in
         ^input;
     }
-    
-    *asDegree { |name scale stepsPerOctave=12| 
+
+    *asDegree { |name scale stepsPerOctave=12|
         ^NoteSymbol.asNote(name, scale, stepsPerOctave);
     }
 
@@ -239,7 +239,7 @@ NoteSymbol {
         string = string.asString;
         if(string.size > 1) {
             // first digit is numerator second is denumerator
-            ^string[0].digit / string[1].digit; 
+            ^string[0].digit / string[1].digit;
         } {
             ^string[0].digit;
         };
@@ -253,16 +253,16 @@ NoteSymbol {
 + Symbol {
     // treat symbol as representing a chord
     asNotes { ^ChordSymbol.asNotes(this) }
-    asDegrees { |scale notesPerOctave| 
-        ^ChordSymbol.asDegrees(this, scale, notesPerOctave) 
+    asDegrees { |scale notesPerOctave|
+        ^ChordSymbol.asDegrees(this, scale, notesPerOctave)
     }
 
     // treat symbol as representing a note
     asNote { ^NoteSymbol.asNote(this) }
     asDegree { |scale notesPerOctave=12|
-        ^NoteSymbol.asDegree(this, scale, notesPerOctave) 
+        ^NoteSymbol.asDegree(this, scale, notesPerOctave)
     }
-    
+
     asNoteOrChord {
         var ns, cs;
 
@@ -282,9 +282,9 @@ NoteSymbol {
     embedInStream { ^this.asNoteOrChord.yield }
 
     // work out wether or not this is a rest or not
-    isRest { 
+    isRest {
         ^this.isMap.not
-        and: { ^NoteSymbol.restNames.findMatch(this).notNil } 
+        and: { ^NoteSymbol.restNames.findMatch(this).notNil }
         and: { ^NoteSymbol.asNote(this).asArray[0] }
         and: { ^ChordSymbol.asNotes(this)[0] == \ }
     }
@@ -301,15 +301,15 @@ NoteSymbol {
         ^ChordSymbol.noteProgression(this);
     }
 
-    chordProgDegrees { |scale stepsPerOctave=12|
+    chordProgDegrees { |scale notesPerOctave=12|
         ^ChordSymbol.degreeProgression(this, scale, notesPerOctave);
     }
 
-    noteProg {  
+    noteProg {
         ^this.collect { |name| name.asNote };
     }
 
-    noteProgDegree { |scale stepsPerOctave=12|
+    noteProgDegree { |scale notesPerOctave=12|
         ^this.collect { |name| name.asDegree(scale, notesPerOctave) }
     }
 
@@ -318,15 +318,15 @@ NoteSymbol {
     performKeyToDegree2 { |key stepsPerOctave=12|
         var nearestDegree, closestScale, sharpening, octave;
 
-        stepsPerOctave = stepsPerOctave ?? 12;    
+        stepsPerOctave = stepsPerOctave ?? 12;
 
         // store away octave and wrap key inside a single one
         octave = (key / stepsPerOctave).floor;
 		key = key % stepsPerOctave;
 
         // find the closest degree in scale for all keys in octave
-        closestScale = (0..stepsPerOctave).collect { |k| 
-            this.indexInBetween(k).floor 
+        closestScale = (0..stepsPerOctave).collect { |k|
+            this.indexInBetween(k).floor
         };
 
         // find the closest degree in the scale for the key
@@ -343,13 +343,13 @@ NoteSymbol {
     // TODO won't be required in next SC release see pull request #1164
     keyToDegree2 { |scale stepsPerOctave=12| // collection is presumed to be sorted
         scale = scale ?? { Scale.major.degrees };
-        ^scale.performKeyToDegree2(this, stepsPerOctave) 
+        ^scale.performKeyToDegree2(this, stepsPerOctave)
     }
 }
 
 + Scale {
     // TODO won't be required in next SC release see pull request #1164
-    performKeyToDegree2 { |key stepsPerOctave=12| 
+    performKeyToDegree2 { |key stepsPerOctave=12|
         ^degrees.performKeyToDegree2(key, stepsPerOctave)
     }
 }
